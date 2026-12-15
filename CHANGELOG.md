@@ -1,3 +1,14 @@
+## 1.3.4
+- Made the unset budget status regular-weight and muted, with semibold monetary values.
+- Added a centered iOS month label while keeping the native picker interactive.
+- Added a high-contrast negative cash flow color.
+- Preserved budget calculations, E-wallet compatibility, and the existing data schema; bumped the offline cache.
+
+## 1.3.3
+- Consolidated GCash and Maya into E-wallet in the payment selector and transaction history.
+- Kept legacy payment values readable, editable, and exportable without rewriting historical records.
+- Bumped the offline cache version.
+
 ## 1.3.2
 - Centered the dashboard month label in the native month input and reduced the control width.
 - Updated the offline cache version and deployment documentation.

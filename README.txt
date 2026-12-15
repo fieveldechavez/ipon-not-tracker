@@ -6,10 +6,10 @@ PESO EXPENSE TRACKER
 5. Data is device-local, not encrypted by the app, not synced, and may be deleted if site data is cleared. Export backups regularly and store securely. Import replaces current entries and budgets after confirmation.
 Monthly income minus expenses is not an account balance. Current day/week are independent of the selected dashboard month. Monday is the start of the week. Budget of zero clears the budget. Credit card spending is recorded once, at purchase.
 
-VERSION 1.3.0 — UPDATING AN EXISTING INSTALLATION
+VERSION 1.3.4 — UPDATING AN EXISTING INSTALLATION
 1. In the existing deployed app, export a backup and store it privately before changing files.
 2. Extract this ZIP. Replace index.html and sw.js in the SAME GitHub Pages repository and folder. The manifest and icons are unchanged; README.txt and CHANGELOG.md are documentation. The tests folder is optional for deployment.
-3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check for Peso 1.3.0 at the bottom of the page.
+3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check for Peso 1.3.4 at the bottom of the page.
 4. Verify that existing transactions and budgets appear, then check an offline launch. Do not clear Safari website data or remove the installed app just to update it. If the update does not appear, keep your backup and troubleshoot before clearing anything.
 
 The app uses the same local storage key and backup format as before. Data is tied to the origin and browser storage context; changing URL origins or reinstalling may expose a different storage context. If saved data cannot be read, editing is blocked until a valid backup is restored. Export in recovery mode copies the raw unreadable data for possible recovery; that raw file may not be a valid restorable backup.
