@@ -53,25 +53,6 @@ python -m http.server 8000
 
 Then open `http://localhost:8000` in your browser. Browser storage behavior may differ when opening files directly with `file://`. Service workers require a secure context, such as HTTPS or localhost.
 
-### Deploy with GitHub Pages
-
-1. Upload the web application files to the repository root, keeping the directory structure intact.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder, then save.
-5. Open the published URL after deployment succeeds.
-
-### Update an existing installation
-
-1. Export a backup from the existing app before updating.
-2. Replace `index.html`, `sw.js`, `manifest.webmanifest`, and the app icon files in the existing repository. Keep the same deployment URL.
-3. Commit the changes and confirm the Pages deployment succeeds.
-4. Open the deployed site online in Safari, then close and reopen the Home Screen app while connected.
-5. Check the version at the bottom of the app and verify that your transactions and budgets are intact.
-6. Test an offline launch after the updated app loads successfully online.
-
-The installed icon or Home Screen name may remain cached by iOS. Do not remove the app or clear website data merely to refresh its branding.
-
 ## Technology stack
 
 | Technology | Purpose |
