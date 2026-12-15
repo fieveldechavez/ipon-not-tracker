@@ -1,5 +1,5 @@
-// Peso 1.3.0: fresh app shell on install; offline navigation fallback.
-const CACHE = 'peso-v1.3.0';
+// Peso 1.3.1: fresh app shell on install; offline navigation fallback.
+const CACHE = 'peso-v1.3.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const urls = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {

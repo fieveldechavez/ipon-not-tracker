@@ -1,3 +1,7 @@
+## 1.3.1
+- Fixed monthly budget Save button alignment on mobile by using a dedicated two-column layout.
+- Added a divider between the Expenses by category and Transactions sections for clearer separation.
+
 # Changelog
 
 ## 1.3.0
