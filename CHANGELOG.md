@@ -1,3 +1,9 @@
+## 1.3.5
+- Rebranded Peso to Ipon’t. in the app header, browser title, and install metadata.
+- Added a new green monogram icon and the tagline “Track expenses. Pretend to save.”
+- Preserved the application ID, URL scope, storage key, schema, and existing payment and budget logic.
+- Updated the offline cache and installation documentation.
+
 ## 1.3.4
 - Made the unset budget status regular-weight and muted, with semibold monetary values.
 - Added a centered iOS month label while keeping the native picker interactive.
