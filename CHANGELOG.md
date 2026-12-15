@@ -1,3 +1,7 @@
+## 1.3.2
+- Centered the dashboard month label in the native month input and reduced the control width.
+- Updated the offline cache version and deployment documentation.
+
 ## 1.3.1
 - Fixed monthly budget Save button alignment on mobile by using a dedicated two-column layout.
 - Added a divider between the Expenses by category and Transactions sections for clearer separation.
