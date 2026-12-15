@@ -132,16 +132,6 @@ python tests/check_app.py
 
 These tests do not substitute for checking native iOS controls, Home Screen installation, or live service worker behavior on an actual iPhone.
 
-## Design guidelines
-
-The project prioritizes a mobile-first layout, accessible controls, consistent typography and spacing, and minimal runtime dependencies. The following resources guide interface development and refinement:
-
-- [Impeccable](https://github.com/pbakaus/impeccable)
-- [Hallmark](https://github.com/nutlope/hallmark)
-- [shadcn/ui](https://ui.shadcn.com/)
-
-These are design references, not required runtime libraries.
-
 ## Version history
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete release history, including the transition from Peso to Ipon’t. in v1.3.5.
