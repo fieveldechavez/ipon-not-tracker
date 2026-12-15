@@ -117,4 +117,3 @@ These tests do not substitute for checking native iOS controls, Home Screen inst
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete release history, including the transition from Peso to Ipon’t. in v1.3.5.
 
----
