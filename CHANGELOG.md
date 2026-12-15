@@ -1,3 +1,7 @@
+## 1.3.6
+- Justified the footer disclaimer while keeping the tagline and version centered.
+- Updated the service worker cache version.
+
 ## 1.3.5
 - Rebranded Peso to Ipon’t. in the app header, browser title, and install metadata.
 - Added a new green monogram icon and the tagline “Track expenses. Pretend to save.”

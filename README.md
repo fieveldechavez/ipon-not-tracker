@@ -6,7 +6,9 @@ Ipon’t. is a lightweight, mobile-first personal expense tracker built for ever
 
 Originally named Peso, the app is designed for personal use and can be installed on an iPhone as a Progressive Web App (PWA).
 
-**Current version:** 1.3.5
+**Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
+
+**Current version:** 1.3.6
 
 ## Features
 
@@ -36,7 +38,7 @@ Daily and weekly spending always refer to the current day and week, regardless o
 
 ### Install on iPhone
 
-1. Open the deployed GitHub Pages URL in Safari.
+1. Open [Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/) in Safari.
 2. Tap **Share** and select **Add to Home Screen**.
 3. Enable **Open as Web App**, if shown, and tap **Add**.
 4. Launch Ipon’t. from the Home Screen while connected to the internet so the app can cache its files for offline use.
@@ -129,6 +131,16 @@ python tests/check_app.py
 ```
 
 These tests do not substitute for checking native iOS controls, Home Screen installation, or live service worker behavior on an actual iPhone.
+
+## Design guidelines
+
+The project prioritizes a mobile-first layout, accessible controls, consistent typography and spacing, and minimal runtime dependencies. The following resources guide interface development and refinement:
+
+- [Impeccable](https://github.com/pbakaus/impeccable)
+- [Hallmark](https://github.com/nutlope/hallmark)
+- [shadcn/ui](https://ui.shadcn.com/)
+
+These are design references, not required runtime libraries.
 
 ## Version history
 
