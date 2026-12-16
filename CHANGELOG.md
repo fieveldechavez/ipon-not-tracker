@@ -1,3 +1,9 @@
+## 1.4.5
+- Removed the decorative focus outline from the static transaction-sheet title while preserving initial focus, keyboard navigation, and focus restoration.
+- Matched transaction input and select heights at 46px; retained native controls.
+- Reduced sheet bottom padding without removing home-indicator clearance.
+- Updated documentation, cache and sheet-specific regression checks. Existing financial logic and storage are unchanged.
+
 ## 1.4.4
 - Replaced duplicate branding and page titles with a single, aligned header per tab.
 - Redesigned Settings with grouped backup actions, expandable data and privacy information, and a read-only app version row.

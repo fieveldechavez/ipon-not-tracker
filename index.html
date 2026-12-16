@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.4.4"><title>Ipon’t. | Expense Tracker</title><style>
-/* Ipon’t 1.4.4 — established palette; task-focused navigation and native controls. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.4.5"><title>Ipon’t. | Expense Tracker</title><style>
+/* Ipon’t 1.4.5 — established palette; task-focused navigation and native controls. */
 :root {
   color-scheme: dark;
   --bg: #101c19; --panel: #1b2b25; --field: #14221c;
@@ -176,10 +176,14 @@ summary.settings-row::-webkit-details-marker { display: none; }
 .settings-brand { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: var(--green); }
 /* Native modal: bottom sheet on phones, centered dialog on larger screens. */
 body:has(dialog[open]) main { overflow-y: hidden; }
-#entry { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) calc(18px + var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
+#entry { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) max(16px, var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
 #entry::backdrop { background: var(--scrim); }
 .sheet-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .sheet-heading h2 { margin: 0; font-size: 20px; }
+/* Static dialog title receives initial focus for announcement, not interaction. */
+#formTitle:focus { outline: none; }
+/* Match native select and input geometry without replacing their controls. */
+#txForm input, #txForm select { height: 46px; min-height: 46px; margin: 0; line-height: 1.25; }
 #cancel { background: transparent; border-color: transparent; color: var(--muted); font-size: 14px; }
 #txForm .actions { display: block; }
 #txForm .actions button { width: 100%; }
@@ -270,7 +274,7 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <section class="settings-section" aria-labelledby="aboutHeading"><h2 id="aboutHeading">About</h2>
 <div class="settings-group">
 <details id="privacyDetails"><summary class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>Data &amp; privacy</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><p class="settings-copy">No account or bank connection. Credit card expenses are recorded when purchased; do not record the same purchase again when paying the card bill. Net cash flow is income minus expenses for the selected month, not your actual bank balance.</p></details>
-<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.4.4</span></div>
+<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.4.5</span></div>
 </div></section>
 <footer class="settings-footer muted"><p class="settings-brand">Ipon’t.</p><p class="tagline">Track expenses. Pretend to save.</p></footer>
 </div>
