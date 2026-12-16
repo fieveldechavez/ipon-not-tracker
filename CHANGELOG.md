@@ -1,3 +1,8 @@
+## 1.4.3
+- Kept the shared header at the same height across Home, Transactions, and Settings by reserving the month selector’s layout space when hidden. The hidden control is inert and cannot receive focus.
+- Aligned the Transactions and Settings page titles and added cross-view geometry checks at six viewport widths.
+- Updated documentation and the service worker cache. Retained the v1.4.2 bottom navigation and all financial logic.
+
 ## 1.4.2
 - Addressed the installed iOS web-app viewport gap by removing the full-bleed viewport and deprecated translucent status-bar opt-ins. The app continues to use the browser-reported dynamic viewport height.
 - Matched the navigation, page, and system theme backgrounds. Added a conservative home-indicator padding fallback for tall-screen standalone iPhones when the system reports no inset, without summing two insets.
