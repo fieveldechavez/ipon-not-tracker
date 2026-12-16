@@ -1,7 +1,11 @@
+## 1.4.7
+- Restore the single page-specific title (Ipon’t., Transactions, Settings) instead of repeating the brand header introduced in v1.4.6.
+- Use shared responsive title typography and month selector geometry across tabs; retain the hidden, inert month selector's space on Settings.
+- Preserve v1.4.5 transaction sheet and Settings refinements, storage, and financial logic.
+- Update regression checks, documentation, and offline cache.
+
 ## 1.4.6
-- Standardized the top header structure across Home, Transactions, and Settings.
-- Restored the Ipon’t. brand header on every tab and moved page titles into their respective views.
-- Kept the month selector aligned consistently while visually hiding it on Settings.
+- Introduced a repeated brand header and separate page titles (superseded by v1.4.7).
 
 ## 1.4.5
 - Removed the decorative focus outline from the static transaction-sheet title while preserving initial focus, keyboard navigation, and focus restoration.
