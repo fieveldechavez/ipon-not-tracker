@@ -6,10 +6,10 @@ IPON’T. EXPENSE TRACKER
 5. Data is device-local, not encrypted by the app, not synced, and may be deleted if site data is cleared. Export backups regularly and store securely. Import replaces current entries and budgets after confirmation.
 Monthly income minus expenses is not an account balance. Current day/week are independent of the selected dashboard month. Monday is the start of the week. Budget of zero clears the budget. Credit card spending is recorded once, at purchase.
 
-VERSION 1.4.7 — UPDATING AN EXISTING INSTALLATION
+VERSION 1.4.8 — UPDATING AN EXISTING INSTALLATION
 1. In the existing deployed app, export a backup from Data & backup (now under Settings) and store it privately before changing files.
 2. Extract this ZIP. Upload index.html, sw.js, manifest.webmanifest, ipont-192.png, and ipont-512.png in the SAME GitHub Pages repository and folder. Keep the existing repository URL. README.txt and CHANGELOG.md are documentation. The tests folder is optional for deployment.
-3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check App version (1.4.7) in Settings → About.
+3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check App version (1.4.8) in Settings → About.
 4. The installed iPhone icon/name may remain cached by iOS even after the page updates. Do not remove the app just to refresh the branding; confirm your backup and current data first.
 5. Verify that existing transactions and budgets appear, then check an offline launch. Do not clear Safari website data or remove the installed app just to update it. If the update does not appear, keep your backup and troubleshoot before clearing anything.
 

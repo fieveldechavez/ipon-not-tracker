@@ -1,3 +1,8 @@
+## 1.4.8
+- Enlarge the Transactions receipt artwork within its existing 24px icon canvas to balance the Home and Settings icons.
+- Preserve navigation spacing, label typography, stroke weight, active colors and Add styling.
+- Update the version, offline cache and regression checks.
+
 ## 1.4.7
 - Restore the single page-specific title (Ipon’t., Transactions, Settings) instead of repeating the brand header introduced in v1.4.6.
 - Use shared responsive title typography and month selector geometry across tabs; retain the hidden, inert month selector's space on Settings.
