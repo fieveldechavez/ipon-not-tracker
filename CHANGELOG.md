@@ -1,3 +1,10 @@
+## 1.5.1
+- Integrate optional Repeat controls into the Add sheet, defaulting to Never.
+- Move recurring schedule management to Transactions, behind a compact Recurring control.
+- Keep edits to recorded entries separate from schedule edits. Save new schedules and their initial due entries together.
+- Add a manual online update check in Settings, with confirmation before reloading.
+- Retain existing recurrence logic, storage schema, navigation, and backups. Update documentation, tests, and offline cache.
+
 ## 1.5.0
 - Added recurring income and expense schedules under Settings, with daily, weekly, monthly, yearly, and custom intervals.
 - Added editing, pausing, resuming, and deleting schedules without rewriting previous transactions.

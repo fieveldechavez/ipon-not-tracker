@@ -8,7 +8,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.5.0
+**Current version:** 1.5.1
 
 ## Features
 
@@ -33,17 +33,17 @@ Originally named Peso, the app is designed for personal use and can be installed
 - **Transactions:** Browse entries grouped by date, newest dates first. Search descriptions, categories, payment methods, dates, or transaction types. Use Filters to narrow the list and Clear filters to reset the search and filters. The selected month is shared with Home; filters do not change dashboard totals.
 - **Add:** Open the quick-entry sheet from any screen. Enter the transaction details and save, or cancel without saving. Edit opens the same sheet with the transaction's existing values.
 - **Undo:** Deletion takes effect immediately. Tap Undo to restore the most recently deleted transaction, including its original ID and payment method. Multiple deletions can be undone one at a time, newest deletion first. Undo history is session-only and is cleared when dismissed, the page reloads or closes, or a backup is successfully restored. Backups contain only currently saved records, not pending undo history.
-- **Settings:** Manage recurring schedules, export or restore a JSON backup, expand Data & privacy to read the disclaimer, and check App version in the About group.
+- **Settings:** Export or restore a JSON backup, expand Data & privacy to read the disclaimer, and check App version in the About group, and use Check for updates while online.
 
 ### Recurring transactions
 
-1. In Settings, tap **New recurring transaction**.
+1. Tap **Add** from any tab.
 2. Choose Income or Expense, enter the amount and description, then select a category and payment method.
-3. Set the repeat interval (1–365) and unit (days, weeks, months, or years). For example, every 2 weeks is a fortnightly allowance.
-4. Choose the first payment date and tap **Save schedule**. Choose a future date if the current payment has already been manually recorded. Starting in the past requires confirmation.
-5. Edit, pause, resume, or delete the schedule from the Recurring transactions section. Generated entries appear in transaction history with a Recurring label.
+3. Set **Repeat** to Daily, Weekly, Monthly, Yearly, or Custom. Never (the default) creates a one-time transaction. Custom supports intervals of 1–365 days, weeks, months, or years.
+4. Choose the first payment date and tap **Add recurring transaction**. Choose a future date if the current payment has already been manually recorded. Starting in the past requires confirmation.
+5. Open **Transactions → Recurring** to view, edit, pause, resume, or delete schedules. You can also start a new schedule there using the same Add form. Editing an individual recorded entry does not change its schedule. Generated entries appear in transaction history with a Recurring label.
 
-Due entries are recorded on launch, on eligible foreground returns (when no form is being edited), and after saving, resuming, or restoring schedules. This is local bookkeeping, not an automatic bank transfer or a background service. Missed dates are recorded with their original due dates; more than 1,000 due occurrences are processed in batches, with the remainder indicated in Settings. The next due date and last processed date are saved together with generated transactions. Reopening the app does not duplicate previously processed occurrences, including deleted entries. Existing manual entries are not matched to schedules automatically.
+Due entries are recorded on launch, on eligible foreground returns (when no form is being edited), and after saving, resuming, or restoring schedules. This is local bookkeeping, not an automatic bank transfer or a background service. Missed dates are recorded with their original due dates; more than 1,000 due occurrences are processed in batches, with the remainder indicated in Transactions → Recurring. The next due date and last processed date are saved together with generated transactions. Reopening the app does not duplicate previously processed occurrences, including deleted entries. Existing manual entries are not matched to schedules automatically.
 
 Monthly schedules retain their original day of month and use the last day of shorter months (January 31 → February 28 or 29 → March 31). Annual schedules use the same rule for leap days. Pausing stops automatic recording; resuming skips elapsed paused dates and continues on the next scheduled date on or after today. Editing affects unrecorded occurrences only, and deleting a schedule leaves all previously recorded transactions intact. To avoid simultaneous editing conflicts, use one app window at a time.
 
@@ -110,7 +110,8 @@ The app has no backend, account system, database server, or external runtime dep
 ├── .nojekyll               # Static GitHub Pages configuration
 ├── tests/
 │   ├── check_app.py         # Chromium regression checks
-│   └── check_recurring.py   # Recurring schedule regression checks
+│   ├── check_recurring.py   # Recurring schedule regression checks
+│   └── check_updates.py     # Mocked update-check responses
 ├── CHANGELOG.md            # Version history
 ├── README.txt              # Original installation and update notes
 └── README.md               # Project documentation
@@ -142,6 +143,7 @@ The script uses Chromium at `/usr/bin/chromium` if available. Set the `CHROMIUM_
 ```bash
 python tests/check_app.py
 python tests/check_recurring.py
+python tests/check_updates.py
 ```
 
 The recurring regression script uses a fixed test clock and mocked browser storage to check custom intervals, missed entries, month-end and leap-year behavior, pause/resume, edits, deletion and undo, duplicate prevention, backup validation, and mobile dialog layout.

@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.5.0"><title>Ipon’t. | Expense Tracker</title><style>
-/* Ipon’t 1.5.0 — established palette; task-focused navigation and native controls. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.5.1"><title>Ipon’t. | Expense Tracker</title><style>
+/* Ipon’t 1.5.1 — established palette; task-focused navigation and native controls. */
 :root {
   color-scheme: dark;
   --bg: #101c19; --panel: #1b2b25; --field: #14221c;
@@ -208,6 +208,19 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 .recurring-item .actions button { background: transparent; border-color: transparent; padding: 6px 10px; font-size: 13px; }
 .recurring-item .actions button:not(.danger) { color: var(--green); }
 #recurringStatus { margin: 8px 4px 0; }
+.filter-summary { flex-wrap: wrap; column-gap: 12px; row-gap: 0; justify-content: flex-start; }
+#count { margin-left: auto; }
+#toggleRecurring { display: inline-flex; align-items: center; gap: 5px; }
+#toggleRecurring svg { width: 17px; height: 17px; flex-shrink: 0; }
+#toggleRecurring[aria-expanded=true] { text-decoration: underline; text-underline-offset: 4px; }
+#recurringSection { margin: 8px 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+#recurringSection h2 { font-size: 16px; margin-bottom: 10px; }
+#recurringSection .settings-copy { font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+#repeatFields { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 10px; }
+.repeat-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px; }
+.repeat-row label { margin: 0; }
+#repeatHelp { margin: 0; color: var(--muted); font-size: 13px; }
+
 </style></head><body>
 <main>
 <header data-view="home">
@@ -269,13 +282,20 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <div id="transactionsView" class="view" hidden>
 <section id="transactionsSection" aria-labelledby="pageTitle">
 <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4" stroke-linecap="round"/></svg><input id="searchTx" type="search" placeholder="Search transactions" aria-label="Search transactions"></div>
-<div class="line filter-summary"><button id="toggleFilters" type="button" aria-expanded="false" aria-controls="filters">Filters</button><button id="clearFilters" type="button" hidden>Clear filters</button><small id="count" aria-live="polite"></small></div>
+<div class="line filter-summary"><button id="toggleFilters" type="button" aria-expanded="false" aria-controls="filters">Filters</button><button id="clearFilters" type="button" hidden>Clear filters</button><button id="toggleRecurring" type="button" aria-expanded="false" aria-controls="recurringSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg>Recurring</button><small id="count" aria-live="polite"></small></div>
 <div id="filters" hidden>
 <div><label for="filterKind">Type</label><select id="filterKind"><option value="">All types</option><option value="expense">Expense</option><option value="income">Income</option></select></div>
 <div><label for="filterPayment">Payment method</label><select id="filterPayment"><option value="">All methods</option><option>Cash</option><option>E-wallet</option><option>Bank / debit</option><option>Credit card</option><option>Other</option></select></div>
 <div class="category-filter"><label for="filterCategory">Category</label><select id="filterCategory"><option value="">All categories</option></select></div>
 </div>
 
+<section id="recurringSection" aria-labelledby="recurringHeading" hidden>
+<h2 id="recurringHeading">Recurring transactions</h2>
+<div class="settings-group">
+<button class="settings-row" id="newRecurring" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg><span>New recurring transaction</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<div id="recurringList"></div></div>
+<p class="settings-copy" id="recurringEmpty">Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.</p>
+<p class="muted" id="recurringStatus" role="status" hidden></p></section>
 <div id="history">
 </div>
 </section>
@@ -290,18 +310,12 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <input id="file" type="file" accept="application/json,.json">
 <p class="settings-copy">Stored on this device only. Export a backup regularly.</p>
 </section>
-<section id="recurringSection" aria-labelledby="recurringHeading">
-<h2 id="recurringHeading">Recurring transactions</h2>
-<div class="settings-group">
-<button class="settings-row" id="newRecurring" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg><span>New recurring transaction</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-<div id="recurringList"></div></div>
-<p class="settings-copy" id="recurringEmpty">Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.</p>
-<p class="muted" id="recurringStatus" role="status" hidden></p></section>
 <section class="settings-section" aria-labelledby="aboutHeading"><h2 id="aboutHeading">About</h2>
 <div class="settings-group">
 <details id="privacyDetails"><summary class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>Data &amp; privacy</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><p class="settings-copy">No account or bank connection. Credit card expenses are recorded when purchased; do not record the same purchase again when paying the card bill. Net cash flow is income minus expenses for the selected month, not your actual bank balance.</p></details>
-<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.5.0</span></div>
-</div></section>
+<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.5.1</span></div>
+<button class="settings-row" id="checkUpdates" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg><span>Check for updates</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div><p id="updateStatus" class="settings-copy" role="status" hidden></p></section>
 <footer class="settings-footer muted"><p class="settings-brand">Ipon’t.</p><p class="tagline">Track expenses. Pretend to save.</p></footer>
 </div>
 </main>
@@ -341,6 +355,11 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <div>
 <label for="date">Date</label>
 <input id="date" type="date" required>
+</div>
+<div id="repeatFields">
+<div class="repeat-row"><label for="repeat">Repeat</label><select id="repeat"><option value="never">Never</option><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option><option value="year">Yearly</option><option value="custom">Custom</option></select></div>
+<div id="customRepeat" class="pair" hidden><div><label for="repeatInterval">Repeat every</label><input id="repeatInterval" type="number" min="1" max="365" step="1" inputmode="numeric" value="1" required disabled></div><div><label for="repeatUnit">Frequency</label><select id="repeatUnit" disabled><option value="day">Day(s)</option><option value="week">Week(s)</option><option value="month" selected>Month(s)</option><option value="year">Year(s)</option></select></div></div>
+<p id="repeatHelp" class="schedule-help" hidden>Starts on the selected date. Choose a future date if the current payment is already recorded.</p>
 </div>
 <div class="actions">
 <button class="primary" id="submitTx">Add transaction</button>
@@ -461,9 +480,16 @@ function undoDelete(){
   deleted.pop();render();notify('Transaction restored.');
   (deleted.length?$('undoDelete'):$(views[currentView][1])).focus({preventScroll:true});
 }
-function resetForm(){editing=null;$('note').setCustomValidity('');$('txForm').reset();$('date').value=localDate();fillCats();$('formTitle').textContent='New transaction';$('submitTx').textContent='Add transaction'}
+function syncRepeat(){
+  const active=!editing&&$('repeat').value!=='never',custom=active&&$('repeat').value==='custom';
+  $('repeatFields').hidden=!!editing;$('repeat').disabled=!!editing;
+  $('customRepeat').hidden=!custom;$('repeatInterval').disabled=!custom;$('repeatUnit').disabled=!custom;
+  $('repeatHelp').hidden=!active;$('date').min=active?'1900-01-01':'';$('date').max=active?'9999-12-31':'';
+  $('submitTx').textContent=editing?'Save changes':active?'Add recurring transaction':'Add transaction';
+}
+function resetForm(){editing=null;$('note').setCustomValidity('');$('date').setCustomValidity('');$('txForm').reset();$('date').value=localDate();fillCats();$('formTitle').textContent='New transaction';syncRepeat()}
 function openSheet(trigger){sheetTrigger=trigger; if(!$('entry').open)$('entry').showModal();$('formTitle').focus({preventScroll:true})}
-function editTx(t,trigger){resetForm();editing=t.id;$('kind').value=t.kind;fillCats(t.category);$('amount').value=t.amount/100;$('note').value=t.note;$('payment').value=paymentLabel(t.payment);$('date').value=t.date;$('formTitle').textContent='Edit transaction';$('submitTx').textContent='Save changes';openSheet(trigger)}
+function editTx(t,trigger){resetForm();editing=t.id;$('kind').value=t.kind;fillCats(t.category);$('amount').value=t.amount/100;$('note').value=t.note;$('payment').value=paymentLabel(t.payment);$('date').value=t.date;$('formTitle').textContent='Edit transaction';syncRepeat();openSheet(trigger)}
 function closeSheet(){if($('entry').open)$('entry').close()}
 $('entry').addEventListener('close',()=>{if($('entry').open)return;resetForm();if(sheetTrigger?.isConnected)sheetTrigger.focus({preventScroll:true});else $(views[currentView][1]).focus({preventScroll:true});sheetTrigger=null});
 $('cancel').onclick=closeSheet;
@@ -476,11 +502,12 @@ $('filterKind').onchange=()=>{syncFilterCategories();renderHistory()};
 $('filterCategory').onchange=renderHistory;$('filterPayment').onchange=renderHistory;
 $('clearFilters').onclick=clearFilters;
 $('toggleFilters').onclick=()=>{const hidden=!$('filters').hidden;$('filters').hidden=hidden;$('toggleFilters').setAttribute('aria-expanded',String(!hidden))};
-$('txForm').addEventListener('input',()=>{$('note').setCustomValidity('')});
+$('txForm').addEventListener('input',()=>{$('note').setCustomValidity('');$('date').setCustomValidity('')});
+$('repeat').onchange=syncRepeat;
 $('kind').onchange=()=>fillCats();
 $('month').value=localDate().slice(0,7);$('month').addEventListener('input',updateMonthLabel);$('month').onchange=()=>{if(!$('month').value)$('month').value=localDate().slice(0,7);render()};
 $('budgetForm').onsubmit=e=>{e.preventDefault();let v=cents($('budget').value);if(Number.isSafeInteger(v)&&v>=0&&persist({...state,budgets:{...state.budgets,[$('month').value]:v}})){render();notify(v?'Budget saved.':'Budget cleared.')}};
-$('txForm').onsubmit=e=>{e.preventDefault();let t={id:editing||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),kind:$('kind').value,amount:cents($('amount').value),note:$('note').value.trim(),category:$('category').value,payment:$('payment').value,date:$('date').value};if(!t.note){$('note').setCustomValidity('Enter a description, not just spaces.');$('note').reportValidity();return}if(!Number.isSafeInteger(t.amount)||t.amount<=0||t.amount>99999999900||!validDate(t.date)){alert('Enter a valid amount and date.');return}const original=editing?state.transactions.find(x=>x.id===editing):null;if(original&&paymentLabel(original.payment)===t.payment)t.payment=original.payment;let transactions=editing?state.transactions.map(x=>x.id===editing?t:x):[...state.transactions,t];if(persist({...state,transactions})){ $('month').value=t.date.slice(0,7);closeSheet();render();notify('Transaction saved.')}};
+$('txForm').onsubmit=e=>{e.preventDefault();let t={id:editing||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),kind:$('kind').value,amount:cents($('amount').value),note:$('note').value.trim(),category:$('category').value,payment:$('payment').value,date:$('date').value};if(!t.note){$('note').setCustomValidity('Enter a description, not just spaces.');$('note').reportValidity();return}if(!Number.isSafeInteger(t.amount)||t.amount<=0||t.amount>99999999900||!validDate(t.date)){alert('Enter a valid amount and date.');return}if(!editing&&$('repeat').value!=='never'){createScheduleFromEntry(t);return}const original=editing?state.transactions.find(x=>x.id===editing):null;if(original&&paymentLabel(original.payment)===t.payment)t.payment=original.payment;let transactions=editing?state.transactions.map(x=>x.id===editing?t:x):[...state.transactions,t];if(persist({...state,transactions})){ $('month').value=t.date.slice(0,7);closeSheet();render();notify('Transaction saved.')}};
 $('export').onclick=()=>{let url=URL.createObjectURL(new Blob([recoveryRaw??JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='ipont-backup-'+localDate()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let file=$('file').files[0];if(!file)return;let next=validate(JSON.parse(await file.text()));if(confirm('Replace all current transactions, budgets and recurring schedules with this backup?')&&persist(next,{restore:true})){deleted=[];clearFilters();resetForm();render();$('recurringStatus').hidden=true;notify('Backup restored.');alert('Backup restored.');processRecurring()}}catch(e){alert('Could not restore: '+e.message)}finally{$('file').value=''}};
 // Optional recurring schedules extend the existing version-1 backup format.
@@ -579,7 +606,23 @@ function toggleRecurring(r){
 function removeRecurring(r){
   if(confirm('Delete this schedule? Previously recorded transactions will remain.'))if(saveRules(schedules().filter(x=>x.id!==r.id),'Schedule deleted.'))$('newRecurring').focus({preventScroll:true});
 }
-$('newRecurring').onclick=()=>openRecurring(null,$('newRecurring'));
+$('toggleRecurring').onclick=()=>{const open=$('recurringSection').hidden;$('recurringSection').hidden=!open;$('toggleRecurring').setAttribute('aria-expanded',String(open))};
+$('newRecurring').onclick=()=>{resetForm();$('repeat').value='month';syncRepeat();openSheet($('newRecurring'))};
+function createScheduleFromEntry(t){
+  const choice=$('repeat').value,unit=choice==='custom'?$('repeatUnit').value:choice,interval=choice==='custom'?Number($('repeatInterval').value):1;
+  if(!['day','week','month','year'].includes(unit)||!Number.isInteger(interval)||interval<1||interval>365)return;
+  if(t.date<'1900-01-01'){$('date').setCustomValidity('Enter a valid first payment date.');$('date').reportValidity();return}
+  if(t.date<localDate()&&!confirm('Record missed payments from this date? Existing manual transactions are not matched automatically.'))return;
+  const {date,...fields}=t;
+  const r={...fields,unit,interval,anchorDay:Number(date.slice(-2)),nextDate:date,lastProcessed:null,paused:false};
+  // Commit the schedule and its first due batch together, not as a separate manual transaction.
+  const result=dueBatch({...state,recurring:[...schedules(),r]},localDate());
+  if(!persist(result.next))return;
+  closeSheet();render();
+  const status=$('recurringStatus');status.hidden=!result.remaining;status.textContent=result.remaining?'More missed payments remain. Reopen the app to process the next batch.':'';
+  notify(result.added?`Schedule saved. ${result.added} recurring ${result.added===1?'transaction':'transactions'} recorded.`:'Schedule saved.');
+}
+
 $('cancelRecurring').onclick=()=>$('recurringDialog').close();
 $('recurringDialog').addEventListener('close',()=>{if($('recurringDialog').open)return;(recurringTrigger?.isConnected?recurringTrigger:$('newRecurring')).focus({preventScroll:true});recurringTrigger=null;recurringEditing=null});
 $('recKind').onchange=()=>fillRecurringCats();
@@ -596,6 +639,29 @@ $('recurringForm').onsubmit=e=>{
   if(previous&&paymentLabel(previous.payment)===r.payment)r.payment=previous.payment;
   const rules=previous?schedules().map(x=>x.id===previous.id?r:x):[...schedules(),r];
   if(saveRules(rules,'Schedule saved.')){$('recurringDialog').close();processRecurring()}
+};
+// Explicit, online version check. Never clear data or reload without consent.
+$('checkUpdates').onclick=async()=>{
+  const button=$('checkUpdates'),status=$('updateStatus');
+  button.disabled=true;status.hidden=false;status.textContent='Checking for updates…';
+  try{
+    const url=new URL('./index.html',document.baseURI);url.searchParams.set('version-check',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});
+    if(!response.ok)throw Error('Unavailable');
+    const latest=new DOMParser().parseFromString(await response.text(),'text/html').querySelector('meta[name="application-version"]')?.content;
+    const current=document.querySelector('meta[name="application-version"]').content;
+    if(!/^\d+\.\d+\.\d+$/.test(latest||''))throw Error('Invalid version');
+    if(latest===current){status.textContent=`You’re up to date (${current}).`;return}
+    const a=latest.split('.').map(Number),b=current.split('.').map(Number),diff=a.findIndex((n,i)=>n!==b[i]);
+    if(diff<0||a[diff]<b[diff]){status.textContent='The server is serving an older version. Try again later.';return}
+    status.textContent=`Version ${latest} is available.`;
+    if(confirm(`Version ${latest} is available. Reload Ipon’t now?`)){
+      const registration=await navigator.serviceWorker?.getRegistration();
+      if(registration)await registration.update();
+      location.reload();
+    }
+  }catch(e){status.textContent='Unable to check for updates. Check your internet connection and try again.'}
+  finally{button.disabled=false}
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('entry').open&&!$('recurringDialog').open&&!document.activeElement?.matches('input,select'))processRecurring()});
 
