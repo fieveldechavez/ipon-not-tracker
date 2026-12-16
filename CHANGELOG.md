@@ -1,3 +1,9 @@
+## 1.4.1
+- Refined bottom navigation with equal-width items, a compact 52px touch target height, and consistent spacing.
+- Replaced the fixed dock and estimated content padding with a viewport-height flex layout; the content scrolls independently of the navigation.
+- Applied the bottom safe-area inset once and matched the root background to the dock to reduce visible seams on installed mobile apps.
+- Updated the service worker cache and added dock geometry regression checks. Financial data, calculations, and backup compatibility are unchanged.
+
 ## 1.4.0
 - Added persistent bottom navigation for Home, Transactions, and Settings, plus a dedicated Add action.
 - Moved transaction entry and editing into a native modal bottom sheet (centered dialog on larger screens).

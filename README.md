@@ -8,7 +8,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.4.0
+**Current version:** 1.4.1
 
 ## Features
 
@@ -128,7 +128,7 @@ The script uses Chromium at `/usr/bin/chromium` if available. Set the `CHROMIUM_
 python tests/check_app.py
 ```
 
-These tests do not substitute for checking native iOS or Android controls, Home Screen installation, or live service worker behavior on an actual phone. The v1.4.0 release passed rendered Chromium checks with mocked storage; live service-worker testing was blocked by the test environment.
+These tests do not substitute for checking native iOS or Android controls, Home Screen installation, or live service worker behavior on an actual phone. The v1.4.1 regression suite also checks navigation positioning, independent content scrolling, and simulated safe-area spacing. Actual phone verification remains necessary.
 
 ## Version history
 
