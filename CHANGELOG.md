@@ -1,3 +1,13 @@
+## 1.4.4
+- Replaced duplicate branding and page titles with a single, aligned header per tab.
+- Redesigned Settings with grouped backup actions, expandable data and privacy information, and a read-only app version row.
+- Kept Ipon’t. branding and tagline in the Settings footer, and labeled the add sheet New transaction.
+- Preserved navigation, safe-area layout, storage schema and financial logic.
+- Refined Settings with smaller section headings, tighter spacing, and left-aligned explanatory text.
+- Moved the centered tagline and version to the bottom of the available Settings area, allowing normal scrolling on shorter screens.
+- Reduced the Add action highlight to its icon while preserving equal navigation hit targets and existing safe-area handling.
+- Updated documentation, cache, and layout regression checks. Financial logic and the backup schema are unchanged.
+
 ## 1.4.3
 - Kept the shared header at the same height across Home, Transactions, and Settings by reserving the month selector’s layout space when hidden. The hidden control is inert and cannot receive focus.
 - Aligned the Transactions and Settings page titles and added cross-view geometry checks at six viewport widths.

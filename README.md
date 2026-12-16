@@ -8,7 +8,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.4.3
+**Current version:** 1.4.4
 
 ## Features
 
@@ -31,7 +31,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 - **Transactions:** Browse entries grouped by date, newest dates first. Search descriptions, categories, payment methods, dates, or transaction types. Use Filters to narrow the list and Clear filters to reset the search and filters. The selected month is shared with Home; filters do not change dashboard totals.
 - **Add:** Open the quick-entry sheet from any screen. Enter the transaction details and save, or cancel without saving. Edit opens the same sheet with the transaction's existing values.
 - **Undo:** Deletion takes effect immediately. Tap Undo to restore the most recently deleted transaction, including its original ID and payment method. Multiple deletions can be undone one at a time, newest deletion first. Undo history is session-only and is cleared when dismissed, the page reloads or closes, or a backup is successfully restored. Backups contain only currently saved records, not pending undo history.
-- **Settings:** Export or restore a JSON backup, read the disclaimer, and check the installed version.
+- **Settings:** Export or restore a JSON backup, expand Data & privacy to read the disclaimer, and check App version in the About group.
 
 ## How the calculations work
 
@@ -128,7 +128,7 @@ The script uses Chromium at `/usr/bin/chromium` if available. Set the `CHROMIUM_
 python tests/check_app.py
 ```
 
-These tests do not substitute for checking native iOS or Android controls, Home Screen installation, or live service worker behavior on an actual phone. The regression suite also checks navigation positioning, independent content scrolling, simulated safe-area spacing, and consistent header and page-title alignment across tabs. Version 1.4.2 uses the standard viewport and automatic iOS status-bar styling to address reported WebKit viewport gaps; a conservative home-indicator padding fallback is applied on tall-screen installed iPhones. Actual phone verification remains necessary.
+These tests do not substitute for checking native iOS or Android controls, Home Screen installation, or live service worker behavior on an actual phone. The regression suite also checks navigation positioning, independent content scrolling, simulated safe-area spacing, and consistent page-specific header alignment across tabs. Version 1.4.2 uses the standard viewport and automatic iOS status-bar styling to address reported WebKit viewport gaps; a conservative home-indicator padding fallback is applied on tall-screen installed iPhones. Actual phone verification remains necessary.
 
 ## Version history
 
