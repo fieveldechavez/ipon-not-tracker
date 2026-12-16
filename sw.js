@@ -1,5 +1,5 @@
-// Ipon’t 1.4.5: fresh app shell on install; offline navigation fallback.
-const CACHE = 'peso-v1.4.5';
+// Ipon’t 1.4.6: fresh app shell on install; offline navigation fallback.
+const CACHE = 'peso-v1.4.6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './ipont-192.png', './ipont-512.png'];
 const urls = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {

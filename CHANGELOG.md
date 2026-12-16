@@ -1,3 +1,8 @@
+## 1.4.6
+- Standardized the top header structure across Home, Transactions, and Settings.
+- Restored the Ipon’t. brand header on every tab and moved page titles into their respective views.
+- Kept the month selector aligned consistently while visually hiding it on Settings.
+
 ## 1.4.5
 - Removed the decorative focus outline from the static transaction-sheet title while preserving initial focus, keyboard navigation, and focus restoration.
 - Matched transaction input and select heights at 46px; retained native controls.
