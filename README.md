@@ -8,7 +8,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.3.6
+**Current version:** 1.3.7
 
 ## Features
 

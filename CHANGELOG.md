@@ -1,3 +1,10 @@
+## 1.3.7
+- Gave transaction metadata the full row width, keeping payment method labels together.
+- Tightened transaction spacing while retaining accessible Edit and Delete buttons.
+- Renamed exported JSON backups to `ipont-backup-YYYY-MM-DD.json` to match the app branding.
+- Preserved the existing storage key and backup schema, including compatibility with older Peso backups.
+- Updated the service worker cache revision; preserved financial calculations.
+
 ## 1.3.6
 - Justified the footer disclaimer while keeping the tagline and version centered.
 - Updated the service worker cache version.
