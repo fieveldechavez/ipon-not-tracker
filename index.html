@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.5.1"><title>Ipon’t. | Expense Tracker</title><style>
-/* Ipon’t 1.5.1 — established palette; task-focused navigation and native controls. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.5.2"><title>Ipon’t. | Expense Tracker</title><style>
+/* Ipon’t 1.5.2 — established palette; task-focused navigation and native controls. */
 :root {
   color-scheme: dark;
   --bg: #101c19; --panel: #1b2b25; --field: #14221c;
@@ -177,19 +177,19 @@ summary.settings-row::-webkit-details-marker { display: none; }
 .settings-brand { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: var(--green); }
 /* Native modal: bottom sheet on phones, centered dialog on larger screens. */
 body:has(dialog[open]) main { overflow-y: hidden; }
-#entry, #recurringDialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) max(16px, var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
-#entry::backdrop, #recurringDialog::backdrop { background: var(--scrim); }
+#entry, #recurringDialog, #recurringSection { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) max(16px, var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
+#entry::backdrop, #recurringDialog::backdrop, #recurringSection::backdrop { background: var(--scrim); }
 .sheet-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .sheet-heading h2 { margin: 0; font-size: 20px; }
 /* Static dialog title receives initial focus for announcement, not interaction. */
-#formTitle:focus, #recurringTitle:focus { outline: none; }
+#formTitle:focus, #recurringTitle:focus, #recurringHeading:focus { outline: none; }
 /* Match native select and input geometry without replacing their controls. */
 #txForm input, #txForm select, #recurringForm input, #recurringForm select { height: 46px; min-height: 46px; margin: 0; line-height: 1.25; }
-#cancel, #cancelRecurring { background: transparent; border-color: transparent; color: var(--muted); font-size: 14px; }
+#cancel, #cancelRecurring, #closeRecurring { background: transparent; border-color: transparent; color: var(--muted); font-size: 14px; }
 #txForm .actions { display: block; }
 #txForm .actions button { width: 100%; }
-@media (min-width: 600px) { #entry, #recurringDialog { inset: 0; margin: auto; width: calc(100% - 32px); border-radius: var(--radius); max-height: 90vh; padding: 24px; } }
-@media (max-width: 360px) { .nav-row button { font-size: 10px; } #entry, #recurringDialog { padding-inline: 14px; } }
+@media (min-width: 600px) { #entry, #recurringDialog, #recurringSection { inset: 0; margin: auto; width: calc(100% - 32px); border-radius: var(--radius); max-height: 90vh; padding: 24px; } }
+@media (max-width: 360px) { .nav-row button { font-size: 10px; } #entry, #recurringDialog, #recurringSection { padding-inline: 14px; } }
 
 /* Recurring schedules use the existing settings and form vocabulary. */
 #recurringForm { display: grid; gap: 14px; }
@@ -210,12 +210,16 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 #recurringStatus { margin: 8px 4px 0; }
 .filter-summary { flex-wrap: wrap; column-gap: 12px; row-gap: 0; justify-content: flex-start; }
 #count { margin-left: auto; }
-#toggleRecurring { display: inline-flex; align-items: center; gap: 5px; }
-#toggleRecurring svg { width: 17px; height: 17px; flex-shrink: 0; }
-#toggleRecurring[aria-expanded=true] { text-decoration: underline; text-underline-offset: 4px; }
-#recurringSection { margin: 8px 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
-#recurringSection h2 { font-size: 16px; margin-bottom: 10px; }
-#recurringSection .settings-copy { font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+/* Separate schedule management from transaction history. */
+#toggleRecurring { margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+#toggleRecurring .recurring-link-copy { flex: 1; min-width: 0; display: grid; gap: 2px; }
+#toggleRecurring strong { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+#closeRecurring { flex-shrink: 0; }
+#recurringSection #recurringList { padding: 0; }
+#recurringSection .recurring-item:first-child { border-top: 1px solid var(--line); }
+#recurringSection .settings-copy { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+#recurringFeedback { margin: 8px 0 0; color: var(--green); font-size: 13px; }
+#recurringFeedback:empty { margin: 0; }
 #repeatFields { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 10px; }
 .repeat-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px; }
 .repeat-row label { margin: 0; }
@@ -282,20 +286,14 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <div id="transactionsView" class="view" hidden>
 <section id="transactionsSection" aria-labelledby="pageTitle">
 <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4" stroke-linecap="round"/></svg><input id="searchTx" type="search" placeholder="Search transactions" aria-label="Search transactions"></div>
-<div class="line filter-summary"><button id="toggleFilters" type="button" aria-expanded="false" aria-controls="filters">Filters</button><button id="clearFilters" type="button" hidden>Clear filters</button><button id="toggleRecurring" type="button" aria-expanded="false" aria-controls="recurringSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg>Recurring</button><small id="count" aria-live="polite"></small></div>
+<div class="line filter-summary"><button id="toggleFilters" type="button" aria-expanded="false" aria-controls="filters">Filters</button><button id="clearFilters" type="button" hidden>Clear filters</button><small id="count" aria-live="polite"></small></div>
 <div id="filters" hidden>
 <div><label for="filterKind">Type</label><select id="filterKind"><option value="">All types</option><option value="expense">Expense</option><option value="income">Income</option></select></div>
 <div><label for="filterPayment">Payment method</label><select id="filterPayment"><option value="">All methods</option><option>Cash</option><option>E-wallet</option><option>Bank / debit</option><option>Credit card</option><option>Other</option></select></div>
 <div class="category-filter"><label for="filterCategory">Category</label><select id="filterCategory"><option value="">All categories</option></select></div>
 </div>
 
-<section id="recurringSection" aria-labelledby="recurringHeading" hidden>
-<h2 id="recurringHeading">Recurring transactions</h2>
-<div class="settings-group">
-<button class="settings-row" id="newRecurring" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg><span>New recurring transaction</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-<div id="recurringList"></div></div>
-<p class="settings-copy" id="recurringEmpty">Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.</p>
-<p class="muted" id="recurringStatus" role="status" hidden></p></section>
+<button class="settings-row" id="toggleRecurring" type="button" aria-haspopup="dialog" aria-controls="recurringSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg><span class="recurring-link-copy"><strong>Recurring transactions</strong><small id="recurringCount">No active schedules</small></span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div id="history">
 </div>
 </section>
@@ -313,7 +311,7 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <section class="settings-section" aria-labelledby="aboutHeading"><h2 id="aboutHeading">About</h2>
 <div class="settings-group">
 <details id="privacyDetails"><summary class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>Data &amp; privacy</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><p class="settings-copy">No account or bank connection. Credit card expenses are recorded when purchased; do not record the same purchase again when paying the card bill. Net cash flow is income minus expenses for the selected month, not your actual bank balance.</p></details>
-<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.5.1</span></div>
+<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.5.2</span></div>
 <button class="settings-row" id="checkUpdates" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg><span>Check for updates</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div><p id="updateStatus" class="settings-copy" role="status" hidden></p></section>
 <footer class="settings-footer muted"><p class="settings-brand">Ipon’t.</p><p class="tagline">Track expenses. Pretend to save.</p></footer>
@@ -367,6 +365,10 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 </div>
 </form>
 
+</dialog>
+<dialog id="recurringSection" aria-labelledby="recurringHeading" aria-describedby="recurringEmpty">
+<div class="sheet-heading"><h2 id="recurringHeading" tabindex="-1" autofocus>Recurring transactions</h2><button type="button" id="closeRecurring">Done</button></div>
+<div id="recurringList"></div><p class="settings-copy" id="recurringEmpty"></p><p id="recurringFeedback" role="status"></p><p class="muted" id="recurringStatus" role="status" hidden></p>
 </dialog>
 <dialog id="recurringDialog" aria-labelledby="recurringTitle">
 <div class="sheet-heading"><h2 id="recurringTitle" tabindex="-1" autofocus>New recurring transaction</h2><button type="button" id="cancelRecurring">Cancel</button></div>
@@ -575,12 +577,15 @@ function shortScheduleDate(date){return new Intl.DateTimeFormat('en-PH',{month:'
 let recurringEditing=null, recurringTrigger=null;
 function renderSchedules(){
   const list=$('recurringList');list.replaceChildren();
-  $('recurringEmpty').textContent=schedules().length?'Due payments are recorded when you open the app. Paused schedules skip missed dates.':'Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.';
+  const active=schedules().filter(r=>!r.paused&&r.nextDate).length;
+  const paused=schedules().filter(r=>r.paused&&r.nextDate).length;
+  $('recurringCount').textContent=(active?`${active} active ${active===1?'schedule':'schedules'}`:'No active schedules')+(paused?` · ${paused} paused`:'');
+  $('recurringEmpty').textContent=schedules().length?'Due payments are recorded when you open the app. Paused schedules skip missed dates.':'No recurring schedules yet. Use Add and choose a Repeat option to create one.';
   for(const r of [...schedules()].sort((a,b)=>Number(a.paused)-Number(b.paused)||(a.nextDate||'9999-12-31').localeCompare(b.nextDate||'9999-12-31'))){
     const item=el('div',undefined,'recurring-item'),top=el('div',undefined,'recurring-top'),meta=el('p',undefined,'recurring-meta muted'),actions=el('div',undefined,'actions');
     top.append(el('strong',r.note),el('strong',(r.kind==='expense'?'−':'+')+money(r.amount),'recurring-amount '+(r.kind==='expense'?'negative':'positive')));
     meta.textContent=`${scheduleLabel(r)} / ${!r.nextDate?'Completed':r.paused?'Paused':'Next: '+shortScheduleDate(r.nextDate)}`;
-    const button=(label,fn,cls='secondary')=>{const b=el('button',label,cls);b.type='button';b.setAttribute('aria-label',label+' schedule '+r.note);b.onclick=fn;return b};
+    const button=(label,fn,cls='secondary')=>{const b=el('button',label,cls);b.type='button';b.setAttribute('aria-label',label+' schedule '+r.note);b.dataset.scheduleId=r.id;b.dataset.action=label;b.onclick=fn;return b};
     actions.append(button('Edit',e=>openRecurring(r,e.currentTarget)));
     if(r.nextDate)actions.append(button(r.paused?'Resume':'Pause',()=>toggleRecurring(r)));
     actions.append(button('Delete',()=>removeRecurring(r),'danger'));
@@ -598,16 +603,18 @@ function openRecurring(r,trigger){
   if(r){$('recKind').value=r.kind;$('recAmount').value=r.amount/100;$('recNote').value=r.note;$('recPayment').value=paymentLabel(r.payment);$('recInterval').value=r.interval;$('recUnit').value=r.unit;}
   fillRecurringCats(r?.category);$('recurringDialog').showModal();$('recurringTitle').focus({preventScroll:true});
 }
-function saveRules(rules,message){if(!persist({...state,recurring:rules}))return false;render();notify(message);return true}
+function focusSchedule(id,action){const target=[...$('recurringList').querySelectorAll('button')].find(b=>b.dataset.scheduleId===id&&b.dataset.action===action);(target||$('recurringHeading')).focus({preventScroll:true})}
+function saveRules(rules,message){if(!persist({...state,recurring:rules}))return false;render();notify(message);if($('recurringSection').open)$('recurringFeedback').textContent=message;return true}
 function toggleRecurring(r){
   const next=r.paused?{...r,paused:false,nextDate:nextOnOrAfter(r,localDate())}:{...r,paused:true};
-  if(saveRules(schedules().map(x=>x.id===r.id?next:x),r.paused?'Schedule resumed.':'Schedule paused.')){if(r.paused)processRecurring();$('newRecurring').focus({preventScroll:true})}
+  if(saveRules(schedules().map(x=>x.id===r.id?next:x),r.paused?'Schedule resumed.':'Schedule paused.')){if(r.paused)processRecurring();focusSchedule(r.id,r.paused?'Pause':'Resume')}
 }
 function removeRecurring(r){
-  if(confirm('Delete this schedule? Previously recorded transactions will remain.'))if(saveRules(schedules().filter(x=>x.id!==r.id),'Schedule deleted.'))$('newRecurring').focus({preventScroll:true});
+  if(confirm('Delete this schedule? Previously recorded transactions will remain.'))if(saveRules(schedules().filter(x=>x.id!==r.id),'Schedule deleted.'))$('recurringHeading').focus({preventScroll:true});
 }
-$('toggleRecurring').onclick=()=>{const open=$('recurringSection').hidden;$('recurringSection').hidden=!open;$('toggleRecurring').setAttribute('aria-expanded',String(open))};
-$('newRecurring').onclick=()=>{resetForm();$('repeat').value='month';syncRepeat();openSheet($('newRecurring'))};
+$('toggleRecurring').onclick=()=>{ $('recurringFeedback').textContent=''; $('recurringSection').showModal(); $('recurringHeading').focus({preventScroll:true}); };
+$('closeRecurring').onclick=()=>$('recurringSection').close();
+$('recurringSection').addEventListener('close',()=>{if(!$('recurringSection').open)$('toggleRecurring').focus({preventScroll:true})});
 function createScheduleFromEntry(t){
   const choice=$('repeat').value,unit=choice==='custom'?$('repeatUnit').value:choice,interval=choice==='custom'?Number($('repeatInterval').value):1;
   if(!['day','week','month','year'].includes(unit)||!Number.isInteger(interval)||interval<1||interval>365)return;
@@ -624,7 +631,7 @@ function createScheduleFromEntry(t){
 }
 
 $('cancelRecurring').onclick=()=>$('recurringDialog').close();
-$('recurringDialog').addEventListener('close',()=>{if($('recurringDialog').open)return;(recurringTrigger?.isConnected?recurringTrigger:$('newRecurring')).focus({preventScroll:true});recurringTrigger=null;recurringEditing=null});
+$('recurringDialog').addEventListener('close',()=>{if($('recurringDialog').open)return;if(recurringTrigger?.isConnected)recurringTrigger.focus({preventScroll:true});else if($('recurringSection').open)focusSchedule(recurringEditing,'Edit');else $('toggleRecurring').focus({preventScroll:true});recurringTrigger=null;recurringEditing=null});
 $('recKind').onchange=()=>fillRecurringCats();
 $('recurringForm').addEventListener('input',()=>{$('recNote').setCustomValidity('');$('recDate').setCustomValidity('')});
 $('recurringForm').onsubmit=e=>{

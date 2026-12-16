@@ -1,3 +1,8 @@
+## 1.5.2
+- Replace inline recurring management with a compact summary row and dedicated sheet.
+- Create schedules through Add only; preserve editing, pause/resume, deletion and upcoming dates.
+- Preserve scheduling logic, storage schema and backups. Update documentation, tests and cache.
+
 ## 1.5.1
 - Integrate optional Repeat controls into the Add sheet, defaulting to Never.
 - Move recurring schedule management to Transactions, behind a compact Recurring control.

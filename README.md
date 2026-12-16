@@ -8,7 +8,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.5.1
+**Current version:** 1.5.2
 
 ## Features
 
@@ -41,7 +41,7 @@ Originally named Peso, the app is designed for personal use and can be installed
 2. Choose Income or Expense, enter the amount and description, then select a category and payment method.
 3. Set **Repeat** to Daily, Weekly, Monthly, Yearly, or Custom. Never (the default) creates a one-time transaction. Custom supports intervals of 1–365 days, weeks, months, or years.
 4. Choose the first payment date and tap **Add recurring transaction**. Choose a future date if the current payment has already been manually recorded. Starting in the past requires confirmation.
-5. Open **Transactions → Recurring** to view, edit, pause, resume, or delete schedules. You can also start a new schedule there using the same Add form. Editing an individual recorded entry does not change its schedule. Generated entries appear in transaction history with a Recurring label.
+5. Open **Transactions → Recurring transactions** to view, edit, pause, resume, or delete schedules. Schedules are managed in a separate sheet; create new schedules using Add. Editing an individual recorded entry does not change its schedule. Generated entries appear in transaction history with a Recurring label.
 
 Due entries are recorded on launch, on eligible foreground returns (when no form is being edited), and after saving, resuming, or restoring schedules. This is local bookkeeping, not an automatic bank transfer or a background service. Missed dates are recorded with their original due dates; more than 1,000 due occurrences are processed in batches, with the remainder indicated in Transactions → Recurring. The next due date and last processed date are saved together with generated transactions. Reopening the app does not duplicate previously processed occurrences, including deleted entries. Existing manual entries are not matched to schedules automatically.
 
