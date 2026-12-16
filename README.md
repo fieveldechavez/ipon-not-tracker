@@ -8,19 +8,30 @@ Originally named Peso, the app is designed for personal use and can be installed
 
 **Live app:** [Open Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/)
 
-**Current version:** 1.3.7
+**Current version:** 1.4.0
 
 ## Features
 
-- Record, edit, and delete income and expense transactions.
+- Record and edit income and expense transactions in a quick-entry sheet accessible from every screen.
+- Delete transactions and undo recent deletions while the app remains open.
+- Navigate between Home, Transactions, and Settings using the bottom navigation.
 - View monthly net cash flow, income, and total expenses.
 - Monitor today's spending and spending for the current Monday–Sunday week.
 - Set an independent monthly spending budget and track the remaining amount.
-- View expenses grouped by category and browse transaction history by month.
+- View expenses grouped by category and browse transaction history by month, grouped by date.
+- Search transactions and combine type, category, and payment method filters within the selected month.
 - Record payments using Cash, E-wallet, Bank / debit, Credit card, or Other.
-- Export and restore transactions and budgets using JSON backups.
+- Export and restore transactions and budgets using JSON backups in Settings.
 - Use the app offline after a successful online installation and caching of its files.
 - Enjoy a responsive dark interface with native mobile input controls.
+
+## Using the app
+
+- **Home:** View cash flow, daily and weekly spending, the monthly budget, and the category breakdown.
+- **Transactions:** Browse entries grouped by date, newest dates first. Search descriptions, categories, payment methods, dates, or transaction types. Use Filters to narrow the list and Clear filters to reset the search and filters. The selected month is shared with Home; filters do not change dashboard totals.
+- **Add:** Open the quick-entry sheet from any screen. Enter the transaction details and save, or cancel without saving. Edit opens the same sheet with the transaction's existing values.
+- **Undo:** Deletion takes effect immediately. Tap Undo to restore the most recently deleted transaction, including its original ID and payment method. Multiple deletions can be undone one at a time, newest deletion first. Undo history is session-only and is cleared when dismissed, the page reloads or closes, or a backup is successfully restored. Backups contain only currently saved records, not pending undo history.
+- **Settings:** Export or restore a JSON backup, read the disclaimer, and check the installed version.
 
 ## How the calculations work
 
@@ -42,6 +53,12 @@ Daily and weekly spending always refer to the current day and week, regardless o
 2. Tap **Share** and select **Add to Home Screen**.
 3. Enable **Open as Web App**, if shown, and tap **Add**.
 4. Launch Ipon’t. from the Home Screen while connected to the internet so the app can cache its files for offline use.
+
+### Install on Android
+
+1. Open [Ipon’t.](https://fieveldechavez.github.io/ipon-not-tracker/) in Chrome.
+2. Open the three-dot menu and select **Install and create shortcut**, **Install app**, or **Add to Home screen**, depending on the Chrome version.
+3. Choose **Install** if offered. Launch Ipon’t. while online to allow its files to cache.
 
 ### Run locally
 
@@ -97,7 +114,7 @@ Transactions and budgets are stored locally in the browser using the existing `p
 
 ## Testing
 
-The included regression script uses Python and Playwright with Chromium and mocked browser storage. It covers transaction management, calculations, monthly filtering, backup handling, legacy payment compatibility, corrupted-data protection, and responsive layouts.
+The included regression script uses Python and Playwright with Chromium. It checks navigation, quick entry, editing, date grouping, search and combined filters, multiple-deletion undo, calculations, backup handling, legacy payment compatibility, corrupted-data protection, and responsive layouts. It attempts a local HTTP origin for offline and persistence checks and falls back to mocked storage if localhost navigation is blocked by browser policy.
 
 Install the test dependency:
 
@@ -105,13 +122,13 @@ Install the test dependency:
 python -m pip install playwright
 ```
 
-The current script expects Chromium at `/usr/bin/chromium`. Adjust `executable_path` in `tests/check_app.py` to match your local Chromium installation, then run:
+The script uses Chromium at `/usr/bin/chromium` if available. Set the `CHROMIUM_PATH` environment variable to use another installation, or install the bundled browser with `python -m playwright install chromium`. Run:
 
 ```bash
 python tests/check_app.py
 ```
 
-These tests do not substitute for checking native iOS controls, Home Screen installation, or live service worker behavior on an actual iPhone.
+These tests do not substitute for checking native iOS or Android controls, Home Screen installation, or live service worker behavior on an actual phone. The v1.4.0 release passed rendered Chromium checks with mocked storage; live service-worker testing was blocked by the test environment.
 
 ## Version history
 

@@ -1,3 +1,13 @@
+## 1.4.0
+- Added persistent bottom navigation for Home, Transactions, and Settings, plus a dedicated Add action.
+- Moved transaction entry and editing into a native modal bottom sheet (centered dialog on larger screens).
+- Grouped monthly transaction history by date, with Today and Yesterday labels when applicable.
+- Added case-insensitive search and combinable type, category, and payment method filters for the selected month. Dashboard totals remain unfiltered.
+- Added session-only undo for multiple deletions, restoring one transaction at a time in reverse deletion order. Dismissing undo, reloading, or restoring a backup clears undo history.
+- Moved backup controls, disclaimer, tagline, and version information to Settings.
+- Retained the original storage key, backup schema, financial calculations, legacy E-wallet compatibility, and PWA identity. Updated the cache version.
+- Updated regression checks and retained the user's README as the documentation baseline.
+
 ## 1.3.7
 - Gave transaction metadata the full row width, keeping payment method labels together.
 - Tightened transaction spacing while retaining accessible Edit and Delete buttons.

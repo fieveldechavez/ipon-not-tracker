@@ -6,14 +6,14 @@ IPON’T. EXPENSE TRACKER
 5. Data is device-local, not encrypted by the app, not synced, and may be deleted if site data is cleared. Export backups regularly and store securely. Import replaces current entries and budgets after confirmation.
 Monthly income minus expenses is not an account balance. Current day/week are independent of the selected dashboard month. Monday is the start of the week. Budget of zero clears the budget. Credit card spending is recorded once, at purchase.
 
-VERSION 1.3.7 — UPDATING AN EXISTING INSTALLATION
-1. In the existing deployed app, export a backup and store it privately before changing files.
+VERSION 1.4.0 — UPDATING AN EXISTING INSTALLATION
+1. In the existing deployed app, export a backup from Data & backup (now under Settings) and store it privately before changing files.
 2. Extract this ZIP. Upload index.html, sw.js, manifest.webmanifest, ipont-192.png, and ipont-512.png in the SAME GitHub Pages repository and folder. Keep the existing repository URL. README.txt and CHANGELOG.md are documentation. The tests folder is optional for deployment.
-3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check for Ipon’t 1.3.7 at the bottom of the page.
+3. Commit and wait for the Pages deployment to succeed. Open the same URL online in Safari. Fully close and reopen the Home Screen app online to allow the updated service worker to take control. Check for Ipon’t 1.4.0 under Settings > About Ipon’t..
 4. The installed iPhone icon/name may remain cached by iOS even after the page updates. Do not remove the app just to refresh the branding; confirm your backup and current data first.
 5. Verify that existing transactions and budgets appear, then check an offline launch. Do not clear Safari website data or remove the installed app just to update it. If the update does not appear, keep your backup and troubleshoot before clearing anything.
 
 The app uses the same local storage key and backup format as before. Data is tied to the origin and browser storage context; changing URL origins or reinstalling may expose a different storage context. If saved data cannot be read, editing is blocked until a valid backup is restored. Export in recovery mode copies the raw unreadable data for possible recovery; that raw file may not be a valid restorable backup.
 
 TESTING
-The included Python Playwright test uses Chromium and mocked localStorage in a rendered document. Run python tests/check_app.py on a machine with Playwright and Chromium installed (adjust executable_path as needed). It checks the core transaction and backup flows. No dependencies are needed to run the app itself. Real Safari and live service-worker behavior must be checked after deployment.
+The included Python Playwright test uses Chromium, attempting localhost first and falling back to mocked localStorage if browser policy blocks navigation. Run python tests/check_app.py on a machine with Playwright and Chromium installed (set CHROMIUM_PATH as needed). It checks navigation, quick entry, date grouping, filters, undo, and the core transaction and backup flows. No dependencies are needed to run the app itself. Real Safari and live service-worker behavior must be checked after deployment.
