@@ -1,3 +1,8 @@
+## 1.4.2
+- Addressed the installed iOS web-app viewport gap by removing the full-bleed viewport and deprecated translucent status-bar opt-ins. The app continues to use the browser-reported dynamic viewport height.
+- Matched the navigation, page, and system theme backgrounds. Added a conservative home-indicator padding fallback for tall-screen standalone iPhones when the system reports no inset, without summing two insets.
+- Updated cache and regression checks. Actual iPhone verification is still required; transaction logic and stored data are unchanged.
+
 ## 1.4.1
 - Refined bottom navigation with equal-width items, a compact 52px touch target height, and consistent spacing.
 - Replaced the fixed dock and estimated content padding with a viewport-height flex layout; the content scrolls independently of the navigation.
