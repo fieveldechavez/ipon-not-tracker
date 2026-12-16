@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.4.8"><title>Ipon’t. | Expense Tracker</title><style>
-/* Ipon’t 1.4.8 — established palette; task-focused navigation and native controls. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ipon’t"><meta name="description" content="Track expenses. Pretend to save."><link rel="apple-touch-icon" href="ipont-192.png"><link rel="icon" type="image/png" href="ipont-192.png"><meta name="application-version" content="1.5.0"><title>Ipon’t. | Expense Tracker</title><style>
+/* Ipon’t 1.5.0 — established palette; task-focused navigation and native controls. */
 :root {
   color-scheme: dark;
   --bg: #101c19; --panel: #1b2b25; --field: #14221c;
@@ -177,19 +177,37 @@ summary.settings-row::-webkit-details-marker { display: none; }
 .settings-brand { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: var(--green); }
 /* Native modal: bottom sheet on phones, centered dialog on larger screens. */
 body:has(dialog[open]) main { overflow-y: hidden; }
-#entry { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) max(16px, var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
-#entry::backdrop { background: var(--scrim); }
+#entry, #recurringDialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 16px max(18px,env(safe-area-inset-right)) max(16px, var(--dock-safe-bottom)) max(18px,env(safe-area-inset-left)); }
+#entry::backdrop, #recurringDialog::backdrop { background: var(--scrim); }
 .sheet-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .sheet-heading h2 { margin: 0; font-size: 20px; }
 /* Static dialog title receives initial focus for announcement, not interaction. */
-#formTitle:focus { outline: none; }
+#formTitle:focus, #recurringTitle:focus { outline: none; }
 /* Match native select and input geometry without replacing their controls. */
-#txForm input, #txForm select { height: 46px; min-height: 46px; margin: 0; line-height: 1.25; }
-#cancel { background: transparent; border-color: transparent; color: var(--muted); font-size: 14px; }
+#txForm input, #txForm select, #recurringForm input, #recurringForm select { height: 46px; min-height: 46px; margin: 0; line-height: 1.25; }
+#cancel, #cancelRecurring { background: transparent; border-color: transparent; color: var(--muted); font-size: 14px; }
 #txForm .actions { display: block; }
 #txForm .actions button { width: 100%; }
-@media (min-width: 600px) { #entry { inset: 0; margin: auto; width: calc(100% - 32px); border-radius: var(--radius); max-height: 90vh; padding: 24px; } }
-@media (max-width: 360px) { .nav-row button { font-size: 10px; } #entry { padding-inline: 14px; } }
+@media (min-width: 600px) { #entry, #recurringDialog { inset: 0; margin: auto; width: calc(100% - 32px); border-radius: var(--radius); max-height: 90vh; padding: 24px; } }
+@media (max-width: 360px) { .nav-row button { font-size: 10px; } #entry, #recurringDialog { padding-inline: 14px; } }
+
+/* Recurring schedules use the existing settings and form vocabulary. */
+#recurringForm { display: grid; gap: 14px; }
+#recurringForm .actions { display: block; margin-top: 4px; }
+#recurringForm .actions button { width: 100%; }
+#recurringForm .schedule-help { margin: 0; color: var(--muted); font-size: 13px; }
+#recurringList:empty { display: none; }
+#recurringList { padding: 0 14px; }
+.recurring-item { padding: 12px 0 8px; }
+.recurring-item + .recurring-item { border-top: 1px solid var(--line); }
+.recurring-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,max-content); gap: 8px; align-items: baseline; }
+.recurring-item strong { overflow-wrap: anywhere; min-width: 0; }
+.recurring-amount { text-align: right; font-variant-numeric: tabular-nums; }
+.recurring-meta { margin: 4px 0 0; overflow-wrap: anywhere; }
+.recurring-item .actions { margin-top: 4px; gap: 4px; }
+.recurring-item .actions button { background: transparent; border-color: transparent; padding: 6px 10px; font-size: 13px; }
+.recurring-item .actions button:not(.danger) { color: var(--green); }
+#recurringStatus { margin: 8px 4px 0; }
 </style></head><body>
 <main>
 <header data-view="home">
@@ -272,10 +290,17 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 <input id="file" type="file" accept="application/json,.json">
 <p class="settings-copy">Stored on this device only. Export a backup regularly.</p>
 </section>
+<section id="recurringSection" aria-labelledby="recurringHeading">
+<h2 id="recurringHeading">Recurring transactions</h2>
+<div class="settings-group">
+<button class="settings-row" id="newRecurring" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H7a4 4 0 0 0-4 4m17-4-4-4m4 4-4 4M4 17h13a4 4 0 0 0 4-4M4 17l4-4m-4 4 4 4"/></svg><span>New recurring transaction</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<div id="recurringList"></div></div>
+<p class="settings-copy" id="recurringEmpty">Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.</p>
+<p class="muted" id="recurringStatus" role="status" hidden></p></section>
 <section class="settings-section" aria-labelledby="aboutHeading"><h2 id="aboutHeading">About</h2>
 <div class="settings-group">
 <details id="privacyDetails"><summary class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>Data &amp; privacy</span><svg class="row-end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><p class="settings-copy">No account or bank connection. Credit card expenses are recorded when purchased; do not record the same purchase again when paying the card bill. Net cash flow is income minus expenses for the selected month, not your actual bank balance.</p></details>
-<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.4.8</span></div>
+<div class="settings-row"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>App version</span><span class="row-end version-value">1.5.0</span></div>
 </div></section>
 <footer class="settings-footer muted"><p class="settings-brand">Ipon’t.</p><p class="tagline">Track expenses. Pretend to save.</p></footer>
 </div>
@@ -324,6 +349,16 @@ body:has(dialog[open]) main { overflow-y: hidden; }
 </form>
 
 </dialog>
+<dialog id="recurringDialog" aria-labelledby="recurringTitle">
+<div class="sheet-heading"><h2 id="recurringTitle" tabindex="-1" autofocus>New recurring transaction</h2><button type="button" id="cancelRecurring">Cancel</button></div>
+<form id="recurringForm">
+<div class="pair"><div><label for="recKind">Type</label><select id="recKind"><option value="expense">Expense</option><option value="income">Income</option></select></div><div><label for="recAmount">Amount (₱)</label><div class="amount-wrap"><span aria-hidden="true">₱</span><input id="recAmount" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" required placeholder="0.00"></div></div></div>
+<div><label for="recNote">Description</label><input id="recNote" maxlength="100" required placeholder="e.g. Weekly allowance"></div>
+<div class="pair"><div><label for="recCategory">Category</label><select id="recCategory"></select></div><div><label for="recPayment">Payment method</label><select id="recPayment"><option>Cash</option><option>E-wallet</option><option>Bank / debit</option><option>Credit card</option><option>Other</option></select></div></div>
+<div class="pair"><div><label for="recInterval">Repeat every</label><input id="recInterval" type="number" min="1" max="365" step="1" inputmode="numeric" required value="1"></div><div><label for="recUnit">Frequency</label><select id="recUnit"><option value="day">Day(s)</option><option value="week">Week(s)</option><option value="month" selected>Month(s)</option><option value="year">Year(s)</option></select></div></div>
+<div><label for="recDate" id="recDateLabel">First payment date</label><input type="date" id="recDate" min="1900-01-01" max="9999-12-31" required></div>
+<p class="schedule-help" id="recHelp">Due payments, including missed dates, are recorded automatically when the app opens. Choose a future date if the current payment is already recorded.</p>
+<div class="actions"><button class="primary" id="saveRecurring">Save schedule</button></div></form></dialog>
 <div class="dock" id="dock" hidden><div class="dock-inner"><div class="notice" id="notice" hidden><p id="message" role="status" aria-live="polite"></p><button type="button" id="undoDelete" hidden>Undo</button><button type="button" id="dismissNotice" aria-label="Dismiss notification">×</button></div><nav class="nav-row" aria-label="Main navigation"><button type="button" id="navHome" aria-current="page" aria-controls="homeView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></button><button type="button" id="navTransactions" aria-controls="transactionsView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h18v17l-4.5-2.5-4.5 2.5-4.5-2.5L3 20.5zM7.5 8h9M7.5 12.5h9"/></svg><span>Transactions</span></button><button type="button" id="addTx" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button><button type="button" id="navSettings" aria-controls="settingsView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--dock)"/><circle cx="15" cy="17" r="2.5" fill="var(--dock)"/></svg><span>Settings</span></button></nav></div></div>
 <script>
 
@@ -338,8 +373,8 @@ if (navigator.standalone === true && /iPhone/i.test(navigator.userAgent) &&
 const $=id=>document.getElementById(id),KEY='peso-tracker-v1';const cats={expense:['Food','Transportation','Shopping','Dates','School','Gaming','Subscriptions','Bills','Health','Travel','Other'],income:['Allowance','Salary','Gift','Refund','Other']};const payments=['Cash','E-wallet','Bank / debit','Credit card','Other'];const paymentLabel=value=>value==='GCash'||value==='Maya'?'E-wallet':value;const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(n/100).replace(/₱\s*/u,'₱\u00a0');const cents=n=>Math.round(Number(n)*100);
 function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00');return !isNaN(d)&&localDate(d)===s}
-function validate(o){if(!o||o.version!==1||!Array.isArray(o.transactions)||!o.budgets||typeof o.budgets!=='object'||Array.isArray(o.budgets))throw Error('Invalid backup format');let ids=new Set;for(const t of o.transactions){if(!t||typeof t.id!=='string'||ids.has(t.id)||!Object.hasOwn(cats,t.kind)||!cats[t.kind].includes(t.category)||!payments.includes(paymentLabel(t.payment))||!Number.isSafeInteger(t.amount)||t.amount<=0||t.amount>99999999900||!validDate(t.date)||typeof t.note!=='string'||t.note.length>100||!t.note.trim())throw Error('Invalid transaction in backup');ids.add(t.id)}for(const [k,v] of Object.entries(o.budgets)){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)||!Number.isSafeInteger(v)||v<0||v>99999999900)throw Error('Invalid budget in backup')}return o}let state={version:1,transactions:[],budgets:{}};let recoveryRaw=null,storageLocked=false;try{let raw=localStorage.getItem(KEY);if(raw!==null){recoveryRaw=raw;state=validate(JSON.parse(raw));recoveryRaw=null}}catch(e){storageLocked=true;$('storageError').hidden=false;$('storageErrorText').textContent='Saved data could not be read. Changes are blocked to protect it. Export the original backup or restore a valid backup.'}let editing=null;
-function persist(next,{restore=false}={}){if(storageLocked&&!restore){alert('Changes are blocked until a valid backup is restored.');return false}try{validate(next);localStorage.setItem(KEY,JSON.stringify(next));state=next;storageLocked=false;recoveryRaw=null;$('storageError').hidden=true;return true}catch(e){alert('Unable to save. Device storage may be unavailable or full.');return false}}const sum=(ts,kind)=>ts.filter(t=>t.kind===kind).reduce((s,t)=>s+t.amount,0);
+function validate(o){if(!o||o.version!==1||!Array.isArray(o.transactions)||!o.budgets||typeof o.budgets!=='object'||Array.isArray(o.budgets))throw Error('Invalid backup format');let ids=new Set;for(const t of o.transactions){if(!t||typeof t.id!=='string'||ids.has(t.id)||!Object.hasOwn(cats,t.kind)||!cats[t.kind].includes(t.category)||!payments.includes(paymentLabel(t.payment))||!Number.isSafeInteger(t.amount)||t.amount<=0||t.amount>99999999900||!validDate(t.date)||typeof t.note!=='string'||t.note.length>100||!t.note.trim())throw Error('Invalid transaction in backup');ids.add(t.id)}for(const [k,v] of Object.entries(o.budgets)){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)||!Number.isSafeInteger(v)||v<0||v>99999999900)throw Error('Invalid budget in backup')}validateSchedules(o);return o}let state={version:1,transactions:[],budgets:{}};let recoveryRaw=null,storageLocked=false,lastSavedRaw=null;try{let raw=localStorage.getItem(KEY);lastSavedRaw=raw;if(raw!==null){recoveryRaw=raw;state=validate(JSON.parse(raw));recoveryRaw=null}}catch(e){storageLocked=true;$('storageError').hidden=false;$('storageErrorText').textContent='Saved data could not be read. Changes are blocked to protect it. Export the original backup or restore a valid backup.'}let editing=null;
+function persist(next,{restore=false}={}){if(storageLocked&&!restore){alert('Changes are blocked until a valid backup is restored.');return false}try{if(!restore&&localStorage.getItem(KEY)!==lastSavedRaw){alert('Saved data changed in another window. Close and reopen Ipon’t before making changes.');return false}validate(next);const serialized=JSON.stringify(next);localStorage.setItem(KEY,serialized);lastSavedRaw=serialized;state=next;storageLocked=false;recoveryRaw=null;$('storageError').hidden=true;return true}catch(e){alert('Unable to save. Device storage may be unavailable or full.');return false}}const sum=(ts,kind)=>ts.filter(t=>t.kind===kind).reduce((s,t)=>s+t.amount,0);
 function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function fillCats(selected){$('category').replaceChildren(...cats[$('kind').value].map(c=>{let opt=el('option',c);opt.value=c;return opt}));if(selected)$('category').value=selected}
 function updateMonthLabel(){const value=$('month').value; const d=new Date(value+'-01T12:00:00'); if(!value||isNaN(d))return; $('monthLabel').textContent=new Intl.DateTimeFormat('en-PH',{month:'long',year:'numeric'}).format(d); $('monthControl').classList.add('ready')}
@@ -364,7 +399,7 @@ function showView(view,{focus=false}={}) {
 }
 function monthTransactions(){return state.transactions.filter(t=>t.date.startsWith($('month').value+'-')).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))}
 function render(){updateMonthLabel();let month=$('month').value,ts=monthTransactions();let spent=sum(ts,'expense'),income=sum(ts,'income'),budget=state.budgets[month]||0; $('income').textContent=money(income);$('spent').textContent=money(spent);$('balance').textContent=money(income-spent);$('balance').classList.toggle('negative',income<spent);let now=new Date(),today=localDate(now),mon=new Date(now),sun=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));sun=new Date(mon);sun.setDate(mon.getDate()+6);$('today').textContent=money(sum(state.transactions.filter(t=>t.date===today),'expense'));$('week').textContent=money(sum(state.transactions.filter(t=>t.date>=localDate(mon)&&t.date<=localDate(sun)),'expense'));$('remaining').textContent=budget?money(budget-spent):'Not set';$('remaining').className=!budget?'unset':spent>budget?'negative':'';let used=budget?Math.min(100,spent/budget*100):0;$('budgetBar').style.width=used+'%';$('budgetProgress').setAttribute('aria-valuenow',String(Math.round(used)));$('budgetProgress').setAttribute('aria-valuetext',budget?`${Math.round(spent/budget*100)}% of budget used`:'No budget set');$('budget').value=budget?budget/100:'';let b=$('breakdown');b.replaceChildren();if(!spent)b.append(el('p','No expenses in this month.','muted'));for(let [cat,value] of cats.expense.map(c=>[c,sum(ts.filter(t=>t.category===c),'expense')]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])){let row=el('div',undefined,'category'),line=el('div',undefined,'line'),bar=el('div',undefined,'bar'),i=el('i');line.append(el('span',cat),el('strong',money(value)));i.style.width=value/spent*100+'%';bar.append(i);row.append(line,bar);b.append(row)}
-  renderHistory();
+  renderHistory();renderSchedules();
 }
 function syncFilterCategories(){
   const select=$('filterCategory'), previous=select.value;
@@ -383,7 +418,7 @@ function formatDay(date){
 }
 function renderHistory(){
   const all=monthTransactions(), query=$('searchTx').value.trim().toLocaleLowerCase(), kind=$('filterKind').value, category=$('filterCategory').value, payment=$('filterPayment').value;
-  const ts=all.filter(t=>(!kind||t.kind===kind)&&(!category||t.category===category)&&(!payment||paymentLabel(t.payment)===payment)&&(!query||[t.note,t.category,paymentLabel(t.payment),t.payment,t.date,t.kind].some(v=>v.toLocaleLowerCase().includes(query))));
+  const ts=all.filter(t=>(!kind||t.kind===kind)&&(!category||t.category===category)&&(!payment||paymentLabel(t.payment)===payment)&&(!query||[t.note,t.category,paymentLabel(t.payment),t.payment,t.date,t.kind,t.id.startsWith('recurring:')?'Recurring':''].some(v=>v.toLocaleLowerCase().includes(query))));
   const h=$('history'); h.replaceChildren();
   const count=ts.length+(ts.length===1?' entry':' entries');
   $('count').textContent=filterActive()?`${ts.length} of ${all.length}`:count;
@@ -395,6 +430,7 @@ function renderHistory(){
     if(t.date!==lastDate){group=el('div',undefined,'date-group');group.append(el('h3',formatDay(t.date),'date-heading'));h.append(group);lastDate=t.date;}
     const row=el('div',undefined,'transaction'), note=el('strong',t.note,'tx-note'), amount=el('strong',(t.kind==='expense'?'−':'+')+money(t.amount),'tx-amount '+(t.kind==='expense'?'negative':'positive')), meta=el('div',undefined,'tx-meta muted'), actions=el('div',undefined,'actions');
     meta.append(el('span',t.category),el('span',paymentLabel(t.payment)));
+    if(t.id.startsWith('recurring:'))meta.append(el('span','Recurring'));
     const edit=el('button','Edit','secondary'), del=el('button','Delete','danger');
     edit.type=del.type='button';edit.setAttribute('aria-label','Edit '+t.note);del.setAttribute('aria-label','Delete '+t.note);
     edit.onclick=()=>editTx(t,edit);del.onclick=()=>deleteTx(t);
@@ -446,7 +482,123 @@ $('month').value=localDate().slice(0,7);$('month').addEventListener('input',upda
 $('budgetForm').onsubmit=e=>{e.preventDefault();let v=cents($('budget').value);if(Number.isSafeInteger(v)&&v>=0&&persist({...state,budgets:{...state.budgets,[$('month').value]:v}})){render();notify(v?'Budget saved.':'Budget cleared.')}};
 $('txForm').onsubmit=e=>{e.preventDefault();let t={id:editing||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),kind:$('kind').value,amount:cents($('amount').value),note:$('note').value.trim(),category:$('category').value,payment:$('payment').value,date:$('date').value};if(!t.note){$('note').setCustomValidity('Enter a description, not just spaces.');$('note').reportValidity();return}if(!Number.isSafeInteger(t.amount)||t.amount<=0||t.amount>99999999900||!validDate(t.date)){alert('Enter a valid amount and date.');return}const original=editing?state.transactions.find(x=>x.id===editing):null;if(original&&paymentLabel(original.payment)===t.payment)t.payment=original.payment;let transactions=editing?state.transactions.map(x=>x.id===editing?t:x):[...state.transactions,t];if(persist({...state,transactions})){ $('month').value=t.date.slice(0,7);closeSheet();render();notify('Transaction saved.')}};
 $('export').onclick=()=>{let url=URL.createObjectURL(new Blob([recoveryRaw??JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='ipont-backup-'+localDate()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let file=$('file').files[0];if(!file)return;let next=validate(JSON.parse(await file.text()));if(confirm('Replace all current transactions and budgets with this backup?')&&persist(next,{restore:true})){deleted=[];clearFilters();resetForm();render();notify('Backup restored.');alert('Backup restored.')}}catch(e){alert('Could not restore: '+e.message)}finally{$('file').value=''}};
-syncFilterCategories();resetForm();render();$('dock').hidden=false;showView('home');
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let file=$('file').files[0];if(!file)return;let next=validate(JSON.parse(await file.text()));if(confirm('Replace all current transactions, budgets and recurring schedules with this backup?')&&persist(next,{restore:true})){deleted=[];clearFilters();resetForm();render();$('recurringStatus').hidden=true;notify('Backup restored.');alert('Backup restored.');processRecurring()}}catch(e){alert('Could not restore: '+e.message)}finally{$('file').value=''}};
+// Optional recurring schedules extend the existing version-1 backup format.
+// A cursor and deterministic occurrence ID are saved together with transactions.
+function validateSchedules(o){
+  if(!Object.hasOwn(o,'recurring'))return;
+  if(!Array.isArray(o.recurring))throw Error('Invalid recurring schedules');
+  const ids=new Set();
+  for(const r of o.recurring){
+    if(!r||typeof r.id!=='string'||!r.id||r.id.includes(':')||ids.has(r.id)||
+       !Object.hasOwn(cats,r.kind)||!cats[r.kind].includes(r.category)||!payments.includes(paymentLabel(r.payment))||
+       !Number.isSafeInteger(r.amount)||r.amount<=0||r.amount>99999999900||typeof r.note!=='string'||!r.note.trim()||r.note.length>100||
+       !['day','week','month','year'].includes(r.unit)||!Number.isInteger(r.interval)||r.interval<1||r.interval>365||
+       !Number.isInteger(r.anchorDay)||r.anchorDay<1||r.anchorDay>31||typeof r.paused!=='boolean'||
+       !(r.nextDate===null||(validDate(r.nextDate)&&r.nextDate>='1900-01-01'))||
+       !(r.lastProcessed===null||(validDate(r.lastProcessed)&&r.lastProcessed>='1900-01-01'&&(!r.nextDate||r.lastProcessed<r.nextDate))))throw Error('Invalid recurring schedule');
+    ids.add(r.id);
+  }
+}
+function schedules(){return state.recurring||[]}
+function advanceDate(date,r,steps=1){
+  if(!date)return null;
+  const d=new Date(date+'T12:00:00Z'), n=r.interval*steps;
+  if(r.unit==='day'||r.unit==='week')d.setUTCDate(d.getUTCDate()+n*(r.unit==='week'?7:1));
+  else {
+    d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n*(r.unit==='year'?12:1));
+    if(d.getUTCFullYear()>9999)return null;
+    const end=new Date(d);end.setUTCMonth(end.getUTCMonth()+1,0);
+    d.setUTCDate(Math.min(r.anchorDay,end.getUTCDate()));
+  }
+  return Number.isNaN(d.getTime())||d.getUTCFullYear()>9999?null:d.toISOString().slice(0,10);
+}
+function nextOnOrAfter(r,today){
+  if(!r.nextDate||r.nextDate>=today)return r.nextDate;
+  const a=new Date(r.nextDate+'T12:00:00Z'),b=new Date(today+'T12:00:00Z');
+  const months=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();
+  const steps=Math.max(0,Math.floor(r.unit==='day'||r.unit==='week'?(b-a)/86400000/(r.interval*(r.unit==='week'?7:1)):months/(r.interval*(r.unit==='year'?12:1))));
+  let next=steps?advanceDate(r.nextDate,r,steps):r.nextDate;
+  if(next&&next<today)next=advanceDate(next,r);
+  return next;
+}
+function dueBatch(source,today,limit=1000){
+  const rules=(source.recurring||[]).map(r=>({...r})), transactions=[...source.transactions], ids=new Set(transactions.map(t=>t.id));
+  let processed=0, added=0;
+  while(processed<limit){
+    const r=rules.filter(r=>!r.paused&&r.nextDate&&r.nextDate<=today).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)||a.id.localeCompare(b.id))[0];
+    if(!r)break;
+    const date=r.nextDate,id=`recurring:${r.id}:${date}`;
+    if(!ids.has(id)){transactions.push({id,kind:r.kind,amount:r.amount,note:r.note,category:r.category,payment:r.payment,date});ids.add(id);added++}
+    r.lastProcessed=date;r.nextDate=advanceDate(date,r);processed++;
+  }
+  return {next:processed?{...source,transactions,recurring:rules}:source,processed,added,remaining:rules.some(r=>!r.paused&&r.nextDate&&r.nextDate<=today)};
+}
+function processRecurring(){
+  if(storageLocked)return;
+  const result=dueBatch(state,localDate());
+  if(result.processed&&!persist(result.next))return;
+  if(result.processed)render();
+  const status=$('recurringStatus');status.hidden=!result.remaining;
+  status.textContent=result.remaining?'More missed payments remain. Reopen the app to process the next batch.':'';
+  if(result.added)notify(`${result.added} recurring ${result.added===1?'transaction':'transactions'} recorded.`);
+}
+function scheduleLabel(r){return `Every ${r.interval===1?'':r.interval+' '}${r.unit}${r.interval===1?'':'s'}`}
+function shortScheduleDate(date){return new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric'}).format(new Date(date+'T12:00:00'))}
+let recurringEditing=null, recurringTrigger=null;
+function renderSchedules(){
+  const list=$('recurringList');list.replaceChildren();
+  $('recurringEmpty').textContent=schedules().length?'Due payments are recorded when you open the app. Paused schedules skip missed dates.':'Schedule regular allowance, bills or subscriptions. Due entries are recorded when you open the app.';
+  for(const r of [...schedules()].sort((a,b)=>Number(a.paused)-Number(b.paused)||(a.nextDate||'9999-12-31').localeCompare(b.nextDate||'9999-12-31'))){
+    const item=el('div',undefined,'recurring-item'),top=el('div',undefined,'recurring-top'),meta=el('p',undefined,'recurring-meta muted'),actions=el('div',undefined,'actions');
+    top.append(el('strong',r.note),el('strong',(r.kind==='expense'?'−':'+')+money(r.amount),'recurring-amount '+(r.kind==='expense'?'negative':'positive')));
+    meta.textContent=`${scheduleLabel(r)} / ${!r.nextDate?'Completed':r.paused?'Paused':'Next: '+shortScheduleDate(r.nextDate)}`;
+    const button=(label,fn,cls='secondary')=>{const b=el('button',label,cls);b.type='button';b.setAttribute('aria-label',label+' schedule '+r.note);b.onclick=fn;return b};
+    actions.append(button('Edit',e=>openRecurring(r,e.currentTarget)));
+    if(r.nextDate)actions.append(button(r.paused?'Resume':'Pause',()=>toggleRecurring(r)));
+    actions.append(button('Delete',()=>removeRecurring(r),'danger'));
+    item.append(top,meta,actions);list.append(item);
+  }
+}
+function fillRecurringCats(selected){$('recCategory').replaceChildren(...cats[$('recKind').value].map(c=>{const o=el('option',c);o.value=c;return o}));if(selected)$('recCategory').value=selected}
+function openRecurring(r,trigger){
+  recurringEditing=r?.id||null;recurringTrigger=trigger;
+  $('recurringForm').reset();$('recNote').setCustomValidity('');$('recDate').setCustomValidity('');
+  $('recurringTitle').textContent=r?'Edit recurring transaction':'New recurring transaction';$('recDateLabel').textContent=r?'Next payment date':'First payment date';
+  $('recHelp').textContent=r?'Changes apply to unrecorded payments only. Choosing a past date can record missed payments.':'Due payments, including missed dates, are recorded when the app opens. Choose a future date if the current payment is already recorded.';
+  $('recDate').min=r?.lastProcessed?advanceDate(r.lastProcessed,{unit:'day',interval:1})||'9999-12-31':'1900-01-01';
+  $('recDate').value=r?.nextDate||localDate();
+  if(r){$('recKind').value=r.kind;$('recAmount').value=r.amount/100;$('recNote').value=r.note;$('recPayment').value=paymentLabel(r.payment);$('recInterval').value=r.interval;$('recUnit').value=r.unit;}
+  fillRecurringCats(r?.category);$('recurringDialog').showModal();$('recurringTitle').focus({preventScroll:true});
+}
+function saveRules(rules,message){if(!persist({...state,recurring:rules}))return false;render();notify(message);return true}
+function toggleRecurring(r){
+  const next=r.paused?{...r,paused:false,nextDate:nextOnOrAfter(r,localDate())}:{...r,paused:true};
+  if(saveRules(schedules().map(x=>x.id===r.id?next:x),r.paused?'Schedule resumed.':'Schedule paused.')){if(r.paused)processRecurring();$('newRecurring').focus({preventScroll:true})}
+}
+function removeRecurring(r){
+  if(confirm('Delete this schedule? Previously recorded transactions will remain.'))if(saveRules(schedules().filter(x=>x.id!==r.id),'Schedule deleted.'))$('newRecurring').focus({preventScroll:true});
+}
+$('newRecurring').onclick=()=>openRecurring(null,$('newRecurring'));
+$('cancelRecurring').onclick=()=>$('recurringDialog').close();
+$('recurringDialog').addEventListener('close',()=>{if($('recurringDialog').open)return;(recurringTrigger?.isConnected?recurringTrigger:$('newRecurring')).focus({preventScroll:true});recurringTrigger=null;recurringEditing=null});
+$('recKind').onchange=()=>fillRecurringCats();
+$('recurringForm').addEventListener('input',()=>{$('recNote').setCustomValidity('');$('recDate').setCustomValidity('')});
+$('recurringForm').onsubmit=e=>{
+  e.preventDefault();const previous=schedules().find(r=>r.id===recurringEditing),date=$('recDate').value,note=$('recNote').value.trim(),unit=$('recUnit').value;
+  if(!note){$('recNote').setCustomValidity('Enter a description, not just spaces.');$('recNote').reportValidity();return}
+  if(!validDate(date)||date<'1900-01-01'){$('recDate').setCustomValidity('Enter a valid payment date.');$('recDate').reportValidity();return}
+  if(previous?.lastProcessed&&date<=previous.lastProcessed){$('recDate').setCustomValidity('Choose a date after the last recorded payment.');$('recDate').reportValidity();return}
+  const amount=cents($('recAmount').value),interval=Number($('recInterval').value);
+  if(!Number.isSafeInteger(amount)||amount<=0||amount>99999999900||!Number.isInteger(interval)||interval<1||interval>365)return;
+  if(date<localDate()&&(!previous||date!==previous.nextDate)&&!confirm('Record missed payments from this date? Existing manual transactions are not matched automatically.'))return;
+  const r={id:previous?.id||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),kind:$('recKind').value,amount,note,category:$('recCategory').value,payment:$('recPayment').value,unit,interval,anchorDay:previous&&previous.nextDate===date&&previous.unit===unit?previous.anchorDay:Number(date.slice(-2)),nextDate:date,lastProcessed:previous?.lastProcessed||null,paused:previous?.paused||false};
+  if(previous&&paymentLabel(previous.payment)===r.payment)r.payment=previous.payment;
+  const rules=previous?schedules().map(x=>x.id===previous.id?r:x):[...schedules(),r];
+  if(saveRules(rules,'Schedule saved.')){$('recurringDialog').close();processRecurring()}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('entry').open&&!$('recurringDialog').open&&!document.activeElement?.matches('input,select'))processRecurring()});
+
+syncFilterCategories();resetForm();render();$('dock').hidden=false;showView('home');processRecurring();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script></body></html>

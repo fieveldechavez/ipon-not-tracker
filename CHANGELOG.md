@@ -1,3 +1,11 @@
+## 1.5.0
+- Added recurring income and expense schedules under Settings, with daily, weekly, monthly, yearly, and custom intervals.
+- Added editing, pausing, resuming, and deleting schedules without rewriting previous transactions.
+- Automatically record due and missed occurrences with deterministic IDs and persisted processing cursors; deleted occurrences are not recreated on reopening.
+- Preserve month-end and leap-day scheduling, skip elapsed paused dates, and show recurring entries in history.
+- Extended version-1 JSON backups with optional recurring schedules; retained the existing storage key and older backup support. Added stale-window write protection.
+- Preserved the v1.4.8 navigation, headers, manual transaction form, and calculations. Updated cache, documentation, and recurrence regression tests.
+
 ## 1.4.8
 - Enlarge the Transactions receipt artwork within its existing 24px icon canvas to balance the Home and Settings icons.
 - Preserve navigation spacing, label typography, stroke weight, active colors and Add styling.
